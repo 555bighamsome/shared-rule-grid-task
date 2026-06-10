@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shared Rule Grid Task</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <h1>Shared Rule Grid Task</h1>
+            <p>Write one shared rule so each robot reaches its matching target.</p>
+          </div>
+          <div class="status-strip">
+            <span id="trialStatus" class="status-pill">Ready</span>
+            <span id="stepCounter" class="status-pill subtle">t = 0</span>
+          </div>
+        </header>
+
+        <section class="level-band">
+          <label class="field-label" for="levelSelect">Trial</label>
+          <select id="levelSelect"></select>
+          <button id="resetBtn" type="button" class="icon-btn" title="Reset">↺</button>
+        </section>
+
+        <section class="task-card">
+          <div>
+            <strong>Task</strong>
+            <span>All robots run the same rule at the same time. Each robot uses its own position, target, and nearby cells to choose an action.</span>
+          </div>
+          <div class="legend">
+            <span><i class="legend-robot a"></i>R0 → T0</span>
+            <span><i class="legend-robot b"></i>R1 → T1</span>
+            <span><i class="legend-wall"></i>Wall</span>
+          </div>
+        </section>
+
+        <section class="board-wrap">
+          <div id="board" class="board" aria-label="warehouse grid"></div>
+        </section>
+
+        <section class="controls">
+          <button id="runBtn" type="button" class="primary">▶ Run</button>
+        </section>
+      </section>
+
+      <aside class="side-panel">
+        <section class="rule-editor">
+          <div class="panel-title">
+            <h2>Shared Rule</h2>
+            <span id="ruleComplexity">0 cases</span>
+          </div>
+          <p class="microcopy">The same rule is given to every robot.</p>
+          <div class="rule-builder">
+            <div class="rule-section">
+              <div class="rule-section-head">
+                <span class="step-badge">1</span>
+                <div>
+                  <strong>Default Action</strong>
+                  <small>Use this action when no special case applies.</small>
+                </div>
+              </div>
+            <div class="default-rule">
+              <div id="defaultActionSlot"></div>
+            </div>
+            </div>
+
+            <div class="rule-section">
+              <div class="rule-section-head">
+                <span class="step-badge">2</span>
+                <div>
+                  <strong>Special Cases</strong>
+                  <small>Robots check these from top to bottom and use the first one that applies.</small>
+                </div>
+              </div>
+            <div class="special-title">
+              <button id="addRuleBtn" type="button">+ Add case</button>
+            </div>
+            <div id="ruleRows" class="rule-rows"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="research-panel">
+          <details>
+            <summary>Researcher info</summary>
+            <div class="research-content">
+              <div class="research-block">
+                <div class="panel-title">
+                  <h2>Current rule trigger</h2>
+                  <span>t = 0</span>
+                </div>
+                <div id="robotInspector" class="robot-inspector"></div>
+              </div>
+
+              <div class="research-block">
+                <div class="panel-title">
+                  <h2>Underlying DSL</h2>
+                </div>
+                <pre id="dslPreview"></pre>
+              </div>
+
+              <div class="research-block">
+                <div class="panel-title">
+                  <h2>Run log</h2>
+                  <span id="runCount">0 runs</span>
+                </div>
+                <ol id="eventLog" class="event-log"></ol>
+                <button id="exportBtn" type="button">Export log</button>
+              </div>
+            </div>
+          </details>
+        </section>
+      </aside>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
